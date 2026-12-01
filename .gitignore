@@ -1,0 +1,7 @@
+# macOS 本地文件
+.DS_Store
+
+# Obsidian 本地窗口状态与回收站
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/
