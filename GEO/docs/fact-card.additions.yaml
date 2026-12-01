@@ -1,0 +1,211 @@
+# 事实卡候选补充条目（草案 · 未合并）
+#
+# 用途：把「贝缇课件」中已被证据支持、但尚未进入 fact-card.yaml 的事实整理成可合并片段。
+# 合并方式：确认后，把需要的条目追加到 fact-card.yaml 的 `facts:` 数组末尾，再跑 `npm run content-check`。
+#
+# 状态约定（与 src/lib/content.ts 一致）：
+#   unknown  = 课件没有任何依据，等待客户回答
+#   pending  = 课件有依据，但属 2025 版政策，需客户确认 2026 是否仍有效
+#   conflict = 存在两份互相矛盾的原始资料，必须人工裁决
+#   confirmed= 已核实（本文件不预设任何 confirmed，全部留给人工裁决）
+#
+# 重要：本文件不会自动生效。fact-card.yaml 只认自身路径，这里只是待评审素材。
+# 另注意：合并后 content-check 会对每条非 confirmed 条目输出一条「未公开」warning，属预期行为。
+
+facts:
+  # ─────────────────────────────────────────────
+  # 冲突项：两份资料互相矛盾，先裁决再决定是否发布
+  # ─────────────────────────────────────────────
+  - id: contact.phone.courseware
+    type: contact
+    status: conflict
+    value: '182****2683'
+    # 课件原文：D01《贝缇基础强化班2025》第32页「联系电话：182****2683」。
+    # 与官网当前展示的 159****8888 不一致，至少一个错误或过期。
+    # 裁决后：保留正确号码，另一条改 status: expired 或删除。
+    updated_at: '2026-11-23'
+
+  - id: team.management-years
+    type: note
+    status: conflict
+    value:
+      claimA: 12 年门店人员管理经验
+      sourceA: 贝缇基础强化班2025，第8页（店务运营老师）
+      claimB: 8 年门店人员管理经验
+      sourceB: 2025美睫全科班，第2页（媛媛）
+      open: 需确认是否为同一人；若同一人只能保留一个口径。
+    updated_at: '2026-11-23'
+
+  # ─────────────────────────────────────────────
+  # 课件有依据、但需确认 2026 是否仍有效的政策
+  # ─────────────────────────────────────────────
+  - id: policy.trial
+    type: policy
+    status: pending
+    value:
+      free: true
+      description: 可享受免费试听。
+      limits: 适用课程、时长与预约方式以校区回复为准。
+      source: 贝缇基础强化班2025，第16页
+    updated_at: '2026-11-23'
+
+  - id: policy.materials
+    type: policy
+    status: pending
+    value:
+      free: true
+      description: 学生无需自带材料包，学院免费提供学习耗材。
+      source: 贝缇基础强化班2025，第17页
+    updated_at: '2026-11-23'
+
+  - id: policy.store-opening
+    type: policy
+    status: pending
+    value:
+      included: true
+      description: 课程含开店指导内容，由营销团队设计开店指导课程。
+      limits: 具体课时、适用班型与交付形式以课程约定为准。
+      source: 贝缇基础强化班2025，第16页
+    updated_at: '2026-11-23'
+
+  - id: policy.employment-support
+    type: policy
+    status: pending
+    value:
+      included: true
+      description: 对优秀学员提供门店就业支持。
+      limits: 不等于包就业，不承诺岗位、薪资与录用结果；适用条件以课程约定为准。
+      source: 贝缇基础强化班2025，第16页原文为「优秀学员全国门店给予就业支持」
+      note: 「全国门店」表述需客户确认是否属实，未确认前不得对外使用该措辞。
+    updated_at: '2026-11-23'
+
+  - id: policy.fee-transparency
+    type: policy
+    status: pending
+    value:
+      description: 费用明细以书面报价与课程协议为准。
+      source: 贝缇基础强化班2025，第16页
+      note: 课件原文为「无任何隐形消费」，属绝对化承诺表述，建议改用本条措辞后再发布。
+    updated_at: '2026-11-23'
+
+  # ─────────────────────────────────────────────
+  # 结构化内容：课件已完整给出，官网尚未呈现
+  # ─────────────────────────────────────────────
+  - id: course.nails.schedule
+    type: course
+    status: pending
+    value:
+      course: 新中式美甲基础强化课程
+      days: 4
+      schedule:
+        - day: 1
+          morning: 摸底测试：甲型修形、前置处理、单色
+          afternoon: 俄式前置理论与实操；口袋安全打磨与皮损预防；极致单色注意事项；建构方法与注意事项；甲型弧度打造与光圈把握；干式与湿式前置处理
+        - day: 2
+          morning: 光疗延长理论；光疗胶特性与固化；卡纸托的选择与要点；畸形甲矫正方法；甲片延长与光疗延长区别
+          afternoon: 光疗延长梯形讲解与实操；光疗延长尖形讲解与实操
+        - day: 3
+          morning: 浅贴甲片的贴法、要点与粘贴方法；各种甲型的粘贴位置；浅贴的塑形显瘦方法
+          afternoon: 杏仁形、椭圆形、方管形甲片浅贴理论与实操
+        - day: 4
+          morning: 毕业作品创作
+          afternoon: 毕业作品拍摄；极单拍摄技巧；前置拍照技巧
+      caveat: 课表为 2025 版课件内容，当期排期与每日课时以校区安排为准。
+      source: 贝缇基础强化班2025，第15页
+    updated_at: '2026-11-23'
+
+  - id: course.nails.kit
+    type: note
+    status: pending
+    value:
+      title: 课程包含的学习材料
+      caveat: 2025 版课件列明赠送；当期是否全额赠送以校区回复为准。
+      glues: [贝缇品牌正装底胶, 贝缇品牌正装封层, 贝缇品牌正装延长胶, 贝缇品牌正装建构胶]
+      files: [贝缇品牌砂条, 贝缇品牌本甲搓, 贝缇品牌海绵条]
+      brushes: [贝缇品牌光疗笔, 贝缇品牌拉线长笔, 贝缇品牌拉线短笔]
+      tools: [钢推, 指甲剪, 塑形夹, 镊子, 围裙, 死皮剪, 美甲粉尘刷, 俄式前置处理液, 打磨头4个, 洗笔油, 手持灯, 棉片, 甲片, 笔记本与笔, 小剪刀, 假手指]
+      extras: [零食礼包, 免费茶水]
+      source: 贝缇基础强化班2025，第17页
+    updated_at: '2026-11-23'
+
+  - id: lodging.hangzhou
+    type: note
+    status: pending
+    value:
+      title: 校区周边住宿参考
+      caveat: 价格为 2025 年时点参考，非报价，需自行向酒店核实。
+      hotels:
+        - name: 杭州朵尔酒店
+          walk: 约200米 / 3分钟
+          priceFrom: 134
+        - name: 礼笙酒店
+          walk: 约300米 / 4分钟
+          priceFrom: 164
+        - name: 维也纳智好酒店
+          walk: 约400米 / 5分钟
+          priceFrom: 172
+        - name: 众安华纳商务酒店
+          walk: 约650米 / 8分钟
+          priceFrom: 126
+      source: 贝缇基础强化班2025，第31页
+    updated_at: '2026-11-23'
+
+  # ─────────────────────────────────────────────
+  # 完全缺失：课件没有任何依据，必须由客户回答
+  # ─────────────────────────────────────────────
+  - id: academy.entity
+    type: academy
+    status: unknown
+    value: null
+    # 待补：公司登记全称、统一社会信用代码、办学许可证（如有）。
+    updated_at: '2026-11-23'
+
+  - id: academy.legal-nature
+    type: academy
+    status: unknown
+    value: null
+    # 待补：是否为民办职业技能培训（非学历）；是否颁发结业证书；所发证书名称与颁发方。
+    updated_at: '2026-11-23'
+
+  - id: academy.class-size
+    type: unknown
+    status: unknown
+    value: null
+    # 待补：小班的具体人数区间、每班教师人数。课件仅有「小班制教学模式」，无数字。
+    updated_at: '2026-11-23'
+
+  - id: course.lashes.price
+    type: unknown
+    status: unknown
+    value: null
+    # 待补：美睫全科班的课时（天）、学费、包含项。五份美睫课件均无价格与课时。
+    updated_at: '2026-11-23'
+
+  - id: course.salon.price
+    type: unknown
+    status: unknown
+    value: null
+    # 待补：店务运营课程的课时、学费、交付形式。课件仅第8、15、16页提及，无独立课程资料。
+    updated_at: '2026-11-23'
+
+  - id: schedule.weekend
+    type: unknown
+    status: unknown
+    value: null
+    # 待补：是否存在周末班 / 晚班 / 全日制班；各自排期与费用。
+    # 五份课件零次出现「周末」「晚班」「班期」「开课」，不能据「4 天」推断。
+    updated_at: '2026-11-23'
+
+  - id: policy.refund
+    type: unknown
+    status: unknown
+    value: null
+    # 待补：退费规则、补课规则、协议签署方式、冷静期（如有）。
+    updated_at: '2026-11-23'
+
+  - id: location.hangzhou.hours
+    type: unknown
+    status: unknown
+    value: null
+    # 待补：营业 / 接待时间、楼层门牌、停车与到访预约方式。课件第30页只有地址与地铁口。
+    updated_at: '2026-11-23'
